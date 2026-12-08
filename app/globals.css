@@ -1157,6 +1157,22 @@ body:hover .cursor-glow {
     opacity: 0.8;
 }
 
+.project-year {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    padding: 4px 12px;
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-glow);
+    border-radius: 50px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-secondary);
+}
+
 .project-content {
     padding: 24px;
 }

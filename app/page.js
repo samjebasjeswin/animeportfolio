@@ -72,13 +72,17 @@ export default function Home() {
         const initCounterAnimation = () => {
             const counters = document.querySelectorAll('.stat-number')
             const animateCounter = (element, target) => {
-                let current = 0
+                const isDecimal = !Number.isInteger(target)
+                const steps = isDecimal ? 15 : target
+                const increment = target / steps
+                let step = 0
                 const duration = 2000
-                const stepTime = duration / target
+                const stepTime = duration / steps
                 const timer = setInterval(() => {
-                    current++
-                    element.textContent = current
-                    if (current >= target) {
+                    step++
+                    const value = step * increment
+                    element.textContent = isDecimal ? value.toFixed(1) : Math.round(value)
+                    if (step >= steps) {
                         clearInterval(timer)
                         element.textContent = target
                     }
@@ -88,7 +92,7 @@ export default function Home() {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         const counter = entry.target
-                        const target = parseInt(counter.dataset.count)
+                        const target = parseFloat(counter.dataset.count)
                         animateCounter(counter, target)
                         observer.unobserve(counter)
                     }
@@ -275,7 +279,7 @@ export default function Home() {
                     <div className="hero-content">
                         <div className="hero-badge">
                             <span className="badge-dot"></span>
-                            <span>Available for freelance work</span>
+                            <span>open to work</span>
                         </div>
                         <h1 className="hero-title">
                             <span className="title-name">SAMJEBAS JESWIN K</span>
@@ -322,11 +326,11 @@ export default function Home() {
                                 <img src="/assets/profile.png" alt="Jeswin K - Developer Avatar" className="avatar-img" />
                             </div>
                             <div className="floating-badge badge-exp">
-                                <span className="badge-number">1+</span>
+                                <span className="badge-number">1.5+</span>
                                 <span className="badge-text">Years Exp</span>
                             </div>
                             <div className="floating-badge badge-projects">
-                                <span className="badge-number">6+</span>
+                                <span className="badge-number">10+</span>
                                 <span className="badge-text">Projects</span>
                             </div>
                         </div>
@@ -393,21 +397,21 @@ export default function Home() {
                                 <h3 className="intro-title">The<br /><span className="gradient-text">Digital Architect.</span></h3>
                                 <p className="intro-subtitle">Building powerful websites with a clean design.</p>
                             </div>
-                            <p className="about-text">I&apos;m a <span className="highlight">WordPress & Full-stack Developer</span> at <span className="highlight">SVR GLOBAL SOLUTIONS INDIA</span>. With a background in B.Tech CSE, I specialize in building high-performance systems and modern user experiences using Next.js.</p>
+                            <p className="about-text">I&apos;m a <span className="highlight">WordPress & Full-stack Developer</span> at <span className="highlight">SVR GLOBAL SOLUTIONS INDIA</span>. With a background in B.Tech CSE, I specialize in building scalable multi-product &amp; multilingual web platforms using React.js, Next.js, REST APIs, Webhooks, AWS S3, and MySQL.</p>
                         </div>
                         <div className="about-stats">
                             <div className="stat-card">
                                 <span className="stat-label">Experience</span>
                                 <div className="stat-value">
-                                    <span className="stat-number" data-count="1">0</span>
+                                    <span className="stat-number" data-count="1.5">0</span>
                                     <span className="stat-plus">+</span>
                                 </div>
-                                <span className="stat-text">Year Experience</span>
+                                <span className="stat-text">Years Experience</span>
                             </div>
                             <div className="stat-card">
                                 <span className="stat-label">Projects</span>
                                 <div className="stat-value">
-                                    <span className="stat-number" data-count="6">0</span>
+                                    <span className="stat-number" data-count="10">0</span>
                                     <span className="stat-plus">+</span>
                                 </div>
                                 <span className="stat-text">Deployed</span>
@@ -459,6 +463,8 @@ export default function Home() {
                                 <span className="skill-tag">MySQL</span>
                                 <span className="skill-tag">PostgreSQL</span>
                                 <span className="skill-tag">REST & GraphQL</span>
+                                <span className="skill-tag">Webhooks</span>
+                                <span className="skill-tag">AWS S3</span>
                             </div>
                         </div>
                         {/* AI & CV */}
@@ -495,6 +501,8 @@ export default function Home() {
                                 <span className="skill-tag">VS Code</span>
                                 <span className="skill-tag">Postman</span>
                                 <span className="skill-tag">DevTools</span>
+                                <span className="skill-tag">Ahrefs</span>
+                                <span className="skill-tag">SEO Tools</span>
                             </div>
                         </div>
                     </div>
@@ -521,6 +529,9 @@ export default function Home() {
                                 <a href="https://www.krelson.com/" target="_blank" rel="noopener noreferrer" className="project-link">Visit Project <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg></a>
                             </div>
                         </div>
+                        {PROJECTS_2026.map((project) => (
+                            <ProjectCard key={project.href} {...project} />
+                        ))}
                         {/* African Valve */}
                         <div className="project-card">
                             <div className="project-image">
@@ -602,7 +613,7 @@ export default function Home() {
                                 <span className="timeline-date">OCT 2025 - PRESENT</span>
                                 <h3 className="timeline-title">WordPress & Full-stack Developer</h3>
                                 <span className="timeline-company">SVR GLOBAL SOLUTIONS INDIA</span>
-                                <p className="timeline-description">Began as a Developer Trainee in October 2025 and transitioned to Full-time status in January 2026. Delivering full-stack solutions with Next.js, GraphQL, MySQL, and REST APIs for industrial-grade platforms.</p>
+                                <p className="timeline-description">Began as a Developer Trainee in October 2025 and transitioned to Full-time status in January 2026. Building full-stack multi-product and multilingual industrial platforms (including Valvesonly Europe, SVR Global, Valves Only, EuroValve Italia, and KRELSON) using React.js, Next.js, CRM integrations, REST APIs, GraphQL, Webhooks, AWS S3, and MySQL, alongside SEO optimization with Ahrefs.</p>
                             </div>
                         </div>
                         <div className="timeline-item">
@@ -726,6 +737,68 @@ export default function Home() {
                 </div>
             </footer>
         </>
+    )
+}
+
+const PROJECTS_2026 = [
+    {
+        title: 'Valvesonly Europe',
+        image: '/assets/valvesonlyeurope.jpg',
+        description: 'Multi-product German & English industrial valve platform built with React.js and Next.js, integrated with CRM, REST API, Webhooks, S3 storage, and MySQL.',
+        tags: ['React.js', 'Next.js', 'CRM', 'REST API', 'Webhooks', 'S3', 'MySQL', 'DE & EN'],
+        href: 'https://www.valvesonlyeurope.com/',
+        year: '2026',
+    },
+    {
+        title: 'SVR Global',
+        image: '/assets/svrglobal.png',
+        description: 'Multi-product global industrial valve platform engineered with React.js and Next.js, featuring CRM workflows, REST API, Webhooks, S3 storage, and MySQL.',
+        tags: ['React.js', 'Next.js', 'CRM', 'REST API', 'Webhooks', 'S3', 'MySQL', 'Multi-Product'],
+        href: 'https://www.svrglobal.net/',
+        year: '2026',
+    },
+    {
+        title: 'Valves Only',
+        image: '/assets/valvesonly.png',
+        description: 'Multi-product US industrial valve supplier platform powered by React.js and Next.js, connected to CRM, REST API, Webhooks, S3 storage, and MySQL.',
+        tags: ['React.js', 'Next.js', 'CRM', 'REST API', 'Webhooks', 'S3', 'MySQL', 'Multi-Product'],
+        href: 'https://valvesonly.com/',
+        year: '2026',
+    },
+    {
+        title: 'EuroValve Italia',
+        image: '/assets/eurovalveitalia.png',
+        description: 'Multi-product English & Italian industrial valve platform built with React.js and Next.js, backed by CRM, REST API, Webhooks, S3 storage, and MySQL.',
+        tags: ['React.js', 'Next.js', 'CRM', 'REST API', 'Webhooks', 'S3', 'MySQL', 'EN & IT'],
+        href: 'https://www.eurovalveitalia.com/en/',
+        year: '2026',
+    },
+]
+
+function ProjectCard({ title, image, description, tags, href, year }) {
+    return (
+        <div className="project-card">
+            <div className="project-image">
+                <img src={image} alt={title} className="project-img" />
+                {year && <span className="project-year">{year}</span>}
+                <div className="project-overlay"></div>
+            </div>
+            <div className="project-content">
+                <h3 className="project-title">{title}</h3>
+                <p className="project-description">{description}</p>
+                <div className="project-tags">
+                    {tags.map((tag) => (
+                        <span key={tag} className="project-tag">{tag}</span>
+                    ))}
+                </div>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="project-link">
+                    Visit Project{' '}
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M7 17L17 7M17 7H7M17 7V17" />
+                    </svg>
+                </a>
+            </div>
+        </div>
     )
 }
 
