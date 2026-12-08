@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import Link from 'next/link'
 
 export default function Home() {
     useEffect(() => {
@@ -258,6 +259,7 @@ export default function Home() {
                         <li><a href="#skills" className="nav-link">Skills</a></li>
                         <li><a href="#projects" className="nav-link">Projects</a></li>
                         <li><a href="#experience" className="nav-link">Experience</a></li>
+                        <li><Link href="/resume" className="nav-link">Resume</Link></li>
                         <li><a href="#contact" className="nav-link">Contact</a></li>
                     </ul>
                     <a href="javascript:void(0)" className="nav-cta contact-trigger">Let&apos;s Talk</a>
@@ -298,6 +300,7 @@ export default function Home() {
                                 </svg>
                             </a>
                             <a href="#projects" className="btn btn-secondary"><span>View Projects</span></a>
+                            <Link href="/resume" className="btn btn-secondary"><span>Resume</span></Link>
                         </div>
                         <div className="hero-socials">
                             <a href="https://www.linkedin.com/in/samjebasjeswin-k-989b11350" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LinkedIn">
